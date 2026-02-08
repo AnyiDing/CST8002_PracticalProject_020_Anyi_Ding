@@ -1,0 +1,92 @@
+"""
+CST8002 Programming Language Research Project
+Practical Project Part 1
+
+Author: Anyi Ding
+Professor: Stanley Pieda
+Due Date: February 8th, 2026
+
+This module contains the OystercatcherRecord class for storing
+black oystercatcher population data.
+
+References:
+[1] Parks Canada. (Oct 1, 2017). Black Oystercatcher Population – Pacific Rim.
+    open.canada.ca. [online] Available at
+    https://open.canada.ca/data/en/dataset/d87383f6-5313-430d-8416-1b6d6e377e02
+    [Accessed on Dec 23, 2025]
+"""
+
+
+class OystercatcherRecord:
+    """
+    This class represents a single record from the black oystercatcher dataset.
+    
+    Attributes:
+        visit_date (str): The visit date
+        site_identification (str): The unique identification
+        species (str): The species name
+        total_black_oystercatcher_adults (int): The adult count from the dataset
+    """
+    
+    def __init__(self, visit_date, site_identification, species, 
+                 total_black_oystercatcher_adults):
+        """
+        Create a new OystercatcherRecord object.
+        
+        Args:
+            visit_date (str): The visit date
+            site_identification (str): The unique identification
+            species (str): The species name
+            total_black_oystercatcher_adults (int): The adult count from the dataset
+        """
+        self.visit_date = visit_date
+        self.site_identification = site_identification
+        self.species = species
+        self.total_black_oystercatcher_adults = total_black_oystercatcher_adults
+    
+    def get_visit_date(self):
+        """
+        Get the visit date for this record.
+        
+        Returns:
+            str: The visit date from the dataset
+        """
+        return self.visit_date
+    
+    def get_site_identification(self):
+        """
+        Get the site identification number.
+        
+        Returns:
+            str: The site identification from the dataset
+        """
+        return self.site_identification
+    
+    def get_species(self):
+        """
+        Get the species name.
+        
+        Returns:
+            str: The species name from the dataset
+        """
+        return self.species
+    
+    def get_total_black_oystercatcher_adults(self):
+        """
+        Get the adult count of black oystercatchers.
+        
+        Returns:
+            int: The adult count from the dataset from the dataset
+        """
+        return self.total_black_oystercatcher_adults
+    
+    def display_record(self):
+        """
+        Show all parsed data in this record
+        
+        """
+        print(f"Visit Date: {self.visit_date}")
+        print(f"Site Identification: {self.site_identification}")
+        print(f"Species: {self.species}")
+        print(f"Total Black Oystercatcher Adults: {self.total_black_oystercatcher_adults}")
+        print("-" * 50)
