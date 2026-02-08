@@ -24,7 +24,18 @@ import csv
 from src.oystercatcher_record import OystercatcherRecord
 
 
+"""
+Constants used in program.
 
+STUDENT_NAME:
+    My name that will showed in the output.
+
+DATA_FILE_NAME:
+    Relative path to the CSV dataset file used by the program.
+
+RECORDS_TO_LOAD:
+    Number of records to read and display.
+"""
 STUDENT_NAME = "Anyi Ding"
 DATA_FILE_NAME = "data/pacific_rim_npr_coastalmarine_black_oystercatcher_population_nesting_counts_2008-2017_data.csv"
 RECORDS_TO_LOAD = 5
@@ -129,10 +140,10 @@ def main():
         )
         
         display_records(oystercatcher_records)
-        
+
         print("\n" + "=" * 50)
         print(f"Program completed by: {STUDENT_NAME}")
-        print("=" * 50)
+        print("=" * 50)     
         
     except Exception:
         print("\nProgram ended due to an error.")
