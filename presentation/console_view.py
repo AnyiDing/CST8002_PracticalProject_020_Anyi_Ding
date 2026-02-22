@@ -74,18 +74,18 @@ def handle_display(service):
         return
 
     try:
-        num = int(input(f"\nHow many records to display "
+        num = int(input(f"\nEnter number of records to display "
                         f"(1 to {service.get_record_count()}): "))
 
         if num < 1 or num > service.get_record_count():
-            print(f"Error: Please enter a number between 1 and {service.get_record_count()}.")
+            print(f"Error: Please enter a number between 1 and "
+                  f"{service.get_record_count()}.")
             return
 
         records = service.get_all_records()
         for index in range(num):
             display_single_record(records[index], index)
 
-            # Display student name every 10 records
             if (index + 1) % NAME_DISPLAY_INTERVAL == 0:
                 print(f"\n  --- Program by: {STUDENT_NAME} ---")
 
@@ -130,51 +130,6 @@ def display_single_record(record, index):
     print(f"  Total Black Oystercatcher Adults: "
           f"{record.get_total_black_oystercatcher_adults()}")
 
-
-def handle_display(service):
-    """
-    Handle the display records option.
-
-    Asks the user whether to display a single record
-    or all records, then displays accordingly.
-    Student name is shown every 10 records.
-
-    Args:
-        service (RecordService): The business layer service
-    """
-    if service.get_record_count() == 0:
-        print("\nNo records in memory to display.")
-        return
-
-    print(f"\nTotal records in memory: {service.get_record_count()}")
-    print("  1. Display one record")
-    print("  2. Display all records")
-    choice = input("Enter your choice (1 or 2): ").strip()
-
-    if choice == "1":
-        try:
-            index = int(input(f"Enter record number "
-                              f"(1 to {service.get_record_count()}): ")) - 1
-            record = service.get_record(index)
-            display_single_record(record, index)
-        except ValueError:
-            print("Error: Please enter a valid number.")
-        except IndexError as error:
-            print(f"Error: {error}")
-
-    elif choice == "2":
-        records = service.get_all_records()
-        for index, record in enumerate(records):
-            display_single_record(record, index)
-
-            # Display student name every 10 records
-            if (index + 1) % NAME_DISPLAY_INTERVAL == 0:
-                print(f"\n  --- Program by: {STUDENT_NAME} ---")
-
-        print(f"\nDisplayed {len(records)} records.")
-
-    else:
-        print("Invalid choice.")
 
 def handle_create(service):
     """
