@@ -70,6 +70,26 @@ def handle_reload(service):
     except Exception as error:
         print(f"\nCould not reload data: {error}")
 
+def handle_save(service):
+    """
+    Handle the save data option.
+
+    Saves all in-memory records to a new CSV file
+    with a UUID-generated filename.
+
+    Args:
+        service (RecordService): The business layer service
+    """
+    if service.get_record_count() == 0:
+        print("\nNo records in memory to save.")
+        return
+
+    try:
+        filename = service.save_data()
+        print(f"\nSuccessfully saved {service.get_record_count()} "
+              f"records to file: {filename}")
+    except Exception as error:
+        print(f"\nCould not save data: {error}")
 
 def run():
     """
@@ -100,7 +120,7 @@ def run():
         if choice == "1":
             handle_reload(service)
         elif choice == "2":
-            print("will added soon.")
+            handle_save(service)
         elif choice == "3":
             print("Coming soon.")
         elif choice == "4":
