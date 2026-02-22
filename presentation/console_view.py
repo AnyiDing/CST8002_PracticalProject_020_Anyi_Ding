@@ -186,6 +186,62 @@ def handle_create(service):
     except Exception as error:
         print(f"Error creating record: {error}")
 
+def handle_edit(service):
+    """
+    Handle the edit record option.
+
+    Asks the user to select a record by number, then
+    allows editing each field. Press Enter to keep
+    the current value of a field.
+
+    Args:
+        service (RecordService): The business layer service
+    """
+    if service.get_record_count() == 0:
+        print("\nNo records in memory to edit.")
+        return
+
+    print("\n--- Edit Record ---")
+
+    try:
+        index = int(input(f"Enter record number to edit "
+                          f"(1 to {service.get_record_count()}): ")) - 1
+        record = service.get_record(index)
+
+        print("\nCurrent record values:")
+        display_single_record(record, index)
+
+        print("\n(Press Enter to keep current value)")
+
+        visit_date = input(f"New visit date [{record.get_visit_date()}]: ").strip()
+        site_id = input(f"New site identification "
+                        f"[{record.get_site_identification()}]: ").strip()
+        species = input(f"New species [{record.get_species()}]: ").strip()
+        adults_input = input(f"New total adults "
+                             f"[{record.get_total_black_oystercatcher_adults()}]: ").strip()
+
+        # Only update fields that were entered
+        new_visit_date = visit_date if visit_date else None
+        new_site_id = site_id if site_id else None
+        new_species = species if species else None
+        new_adults = int(adults_input) if adults_input else None
+
+        updated_record = service.edit_record(
+            index,
+            visit_date=new_visit_date,
+            site_identification=new_site_id,
+            species=new_species,
+            total_black_oystercatcher_adults=new_adults
+        )
+
+        print("\nRecord updated successfully:")
+        print(f"  {updated_record}")
+
+    except ValueError:
+        print("Error: Please enter valid values.")
+    except IndexError as error:
+        print(f"Error: {error}")
+
 def run():
     """
     Run the main program loop.
@@ -221,7 +277,7 @@ def run():
         elif choice == "4":
             handle_create(service)
         elif choice == "5":
-            print("will added soon.")
+            handle_edit(service)
         elif choice == "6":
             print("will added soon.")
         elif choice == "7":
