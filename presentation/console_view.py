@@ -1,0 +1,117 @@
+"""
+CST8002 Programming Language Research Project
+Practical Project Part 2
+
+Author: Anyi Ding
+Professor: Stanley Pieda
+Due Date: Feb 22th, 2026
+
+This module contains the Presentation Layer for the program.
+It handles all user interactions through a console-based menu,
+displaying data and collecting user input.
+
+References:
+[1] Parks Canada. (Oct 1, 2017). Black Oystercatcher Population – Pacific Rim.
+    open.canada.ca. [online] Available at
+    https://open.canada.ca/data/en/dataset/d87383f6-5313-430d-8416-1b6d6e377e02
+    [Accessed on Dec 23, 2025]
+[2] Python Software Foundation. (n.d.). csv — CSV File Reading and Writing.
+    Python Documentation. [online] Available at
+    https://docs.python.org/3/library/csv.html
+"""
+
+from business.record_service import RecordService
+
+
+"""
+Constants used in the presentation layer.
+
+STUDENT_NAME:
+    The student's full name displayed throughout the program.
+
+NAME_DISPLAY_INTERVAL:
+    How often to display the student's name when showing many records.
+"""
+STUDENT_NAME = "Anyi Ding"
+NAME_DISPLAY_INTERVAL = 10
+
+
+def display_menu():
+    """
+    Display the main menu options to the user.
+    """
+    print("\n" + "=" * 50)
+    print(f"  Program by: {STUDENT_NAME}")
+    print("=" * 50)
+    print("  1. Reload data from file")
+    print("  2. Save data to a new CSV file")
+    print("  3. Display record(s)")
+    print("  4. Create a new record")
+    print("  5. Edit a record")
+    print("  6. Delete a record")
+    print("  7. Exit")
+    print("=" * 50)
+
+def handle_reload(service):
+    """
+    Handle the reload data option.
+
+    Reloads all records from the original CSV file,
+    replacing any data currently in memory.
+
+    Args:
+        service (RecordService): The business layer service
+    """
+    try:
+        count = service.reload_data()
+        print(f"\nSuccessfully reloaded {count} records from file.")
+    except FileNotFoundError:
+        print("\nCould not reload: file not found.")
+    except Exception as error:
+        print(f"\nCould not reload data: {error}")
+
+
+def run():
+    """
+    Run the main program loop.
+
+    Creates the business layer service, loads initial data,
+    and enters the interactive menu loop until the user exits.
+    """
+    print("=" * 50)
+    print(f"  Black Oystercatcher Data Manager")
+    print(f"  Program by: {STUDENT_NAME}")
+    print("=" * 50)
+
+    service = RecordService()
+
+    # Load initial data on startup
+    try:
+        count = service.reload_data()
+        print(f"\nLoaded {count} records on startup.")
+    except Exception:
+        print("\nWarning: Could not load initial data.")
+
+    # Main menu loop
+    while True:
+        display_menu()
+        choice = input("Enter your choice (1-7): ").strip()
+
+        if choice == "1":
+            handle_reload(service)
+        elif choice == "2":
+            print("will added soon.")
+        elif choice == "3":
+            print("Coming soon.")
+        elif choice == "4":
+            print("will added soon.")
+        elif choice == "5":
+            print("will added soon.")
+        elif choice == "6":
+            print("will added soon.")
+        elif choice == "7":
+            print(f"\nProgram by: {STUDENT_NAME}")
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter a number from 1 to 7.")
