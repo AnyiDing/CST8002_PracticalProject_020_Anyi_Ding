@@ -18,6 +18,13 @@ References:
 [2] Python Software Foundation. (n.d.). csv — CSV File Reading and Writing.
     Python Documentation. [online] Available at
     https://docs.python.org/3/library/csv.html
+    [Accessed on Feb 6, 2026]
+[3]Python Software Foundation. (Feb 22.2026). unittest – Unit testing framework. 
+    Python Documentation. [online] Available at https://docs.python.org/3/library/unittest.html 
+    [Accessed on Feb 20, 2026]
+[4]Python Software Foundation. (Feb 22.2026). uuid – UUID objects according to RFC 4122. 
+    Python Documentation. [online] Available at https://docs.python.org/3/library/uuid.html 
+    [Accessed on Feb 20, 2026]
 """
 
 from business.record_service import RecordService
@@ -52,23 +59,40 @@ def display_menu():
     print("  7. Exit")
     print("=" * 50)
 
-def handle_reload(service):
+def handle_display(service):
     """
-    Handle the reload data option.
+    Handle the display records option.
 
-    Reloads all records from the original CSV file,
-    replacing any data currently in memory.
+    Asks the user how many records to display from the
+    beginning of the list. Student name is shown every 10 records.
 
     Args:
         service (RecordService): The business layer service
     """
+    if service.get_record_count() == 0:
+        print("\nNo records in memory to display.")
+        return
+
     try:
-        count = service.reload_data()
-        print(f"\nSuccessfully reloaded {count} records from file.")
-    except FileNotFoundError:
-        print("\nCould not reload: file not found.")
-    except Exception as error:
-        print(f"\nCould not reload data: {error}")
+        num = int(input(f"\nHow many records to display "
+                        f"(1 to {service.get_record_count()}): "))
+
+        if num < 1 or num > service.get_record_count():
+            print(f"Error: Please enter a number between 1 and {service.get_record_count()}.")
+            return
+
+        records = service.get_all_records()
+        for index in range(num):
+            display_single_record(records[index], index)
+
+            # Display student name every 10 records
+            if (index + 1) % NAME_DISPLAY_INTERVAL == 0:
+                print(f"\n  --- Program by: {STUDENT_NAME} ---")
+
+        print(f"\nDisplayed {num} records.")
+
+    except ValueError:
+        print("Error: Please enter a valid number.")
 
 def handle_save(service):
     """

@@ -1,10 +1,10 @@
 """
 CST8002 Programming Language Research Project
-Practical Project Part 1
+Practical Project Part 2
 
 Author: Anyi Ding
 Professor: Stanley Pieda
-Due Date: February 8th, 2026
+Due Date: February 22th, 2026
 
 This is the main program that reads black oystercatcher data
 from a CSV file and then print it.
@@ -18,6 +18,12 @@ References:
     Python Documentation. [online] Available at
     https://docs.python.org/3/library/csv.html
     [Accessed on Feb 6, 2026]
+[3]Python Software Foundation. (Feb 22.2026). unittest – Unit testing framework. 
+    Python Documentation. [online] Available at https://docs.python.org/3/library/unittest.html 
+    [Accessed on Feb 20, 2026]
+[4]Python Software Foundation. (Feb 22.2026). uuid – UUID objects according to RFC 4122. 
+    Python Documentation. [online] Available at https://docs.python.org/3/library/uuid.html 
+    [Accessed on Feb 20, 2026]
 """
 
 import csv
