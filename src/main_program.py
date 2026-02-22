@@ -21,7 +21,7 @@ References:
 """
 
 import csv
-from src.oystercatcher_record import OystercatcherRecord
+from CST8002_PracticalProject_020_Anyi_Ding.model.oystercatcher_record import OystercatcherRecord
 
 
 """
