@@ -152,6 +152,40 @@ def handle_display(service):
     else:
         print("Invalid choice.")
 
+def handle_create(service):
+    """
+    Handle the create new record option.
+
+    Collects field values from the user and creates
+    a new record in the in-memory list.
+
+    Args:
+        service (RecordService): The business layer service
+    """
+    print("\n--- Create New Record ---")
+
+    try:
+        visit_date = input("Enter visit date (e.g. 29/05/2008): ").strip()
+        site_identification = input("Enter site identification: ").strip()
+        species = input("Enter species: ").strip()
+        adults_input = input("Enter total black oystercatcher adults: ").strip()
+        total_black_oystercatcher_adults = int(adults_input)
+
+        new_record = service.create_record(
+            visit_date,
+            site_identification,
+            species,
+            total_black_oystercatcher_adults
+        )
+
+        print("\nNew record created successfully:")
+        print(f"  {new_record}")
+
+    except ValueError:
+        print("Error: Total adults must be a whole number.")
+    except Exception as error:
+        print(f"Error creating record: {error}")
+
 def run():
     """
     Run the main program loop.
@@ -185,7 +219,7 @@ def run():
         elif choice == "3":
             handle_display(service)
         elif choice == "4":
-            print("will added soon.")
+            handle_create(service)
         elif choice == "5":
             print("will added soon.")
         elif choice == "6":
