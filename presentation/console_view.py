@@ -242,6 +242,44 @@ def handle_edit(service):
     except IndexError as error:
         print(f"Error: {error}")
 
+def handle_delete(service):
+    """
+    Handle the delete record option.
+
+    Asks the user to select a record by number, confirms
+    deletion, and removes the record from memory.
+
+    Args:
+        service (RecordService): The business layer service
+    """
+    if service.get_record_count() == 0:
+        print("\nNo records in memory to delete.")
+        return
+
+    print("\n--- Delete Record ---")
+
+    try:
+        index = int(input(f"Enter record number to delete "
+                          f"(1 to {service.get_record_count()}): ")) - 1
+        record = service.get_record(index)
+
+        print("\nRecord to delete:")
+        display_single_record(record, index)
+
+        confirm = input("\nAre you sure you want to delete? (y/n): ").strip().lower()
+
+        if confirm == 'y':
+            deleted = service.delete_record(index)
+            print(f"\nRecord deleted successfully.")
+            print(f"Records remaining: {service.get_record_count()}")
+        else:
+            print("\nDeletion cancelled.")
+
+    except ValueError:
+        print("Error: Please enter a valid number.")
+    except IndexError as error:
+        print(f"Error: {error}")
+
 def run():
     """
     Run the main program loop.
@@ -279,7 +317,7 @@ def run():
         elif choice == "5":
             handle_edit(service)
         elif choice == "6":
-            print("will added soon.")
+            handle_delete(service)
         elif choice == "7":
             print(f"\nProgram by: {STUDENT_NAME}")
             print("Goodbye!")
