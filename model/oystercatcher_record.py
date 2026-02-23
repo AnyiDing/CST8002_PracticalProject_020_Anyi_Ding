@@ -26,23 +26,22 @@ References:
     [Accessed on Feb 20, 2026]
 """
 
-
 class OystercatcherRecord:
     """
     This class represents a single record from the black oystercatcher dataset.
-    
+
     Attributes:
         visit_date (str): The visit date
         site_identification (str): The unique identification
         species (str): The species name
         total_black_oystercatcher_adults (int): The adult count from the dataset
     """
-    
-    def __init__(self, visit_date, site_identification, species, 
+
+    def __init__(self, visit_date, site_identification, species,
                  total_black_oystercatcher_adults):
         """
         Create a new OystercatcherRecord object.
-        
+
         Args:
             visit_date (str): The visit date
             site_identification (str): The unique identification
@@ -53,50 +52,87 @@ class OystercatcherRecord:
         self.site_identification = site_identification
         self.species = species
         self.total_black_oystercatcher_adults = total_black_oystercatcher_adults
-    
+
     def get_visit_date(self):
         """
         Get the visit date for this record.
-        
+
         Returns:
             str: The visit date from the dataset
         """
         return self.visit_date
-    
+
+    def set_visit_date(self, visit_date):
+        """
+        Set the visit date for this record.
+
+        Args:
+            visit_date (str): The new visit date
+        """
+        self.visit_date = visit_date
+
     def get_site_identification(self):
         """
         Get the site identification number.
-        
+
         Returns:
             str: The site identification from the dataset
         """
         return self.site_identification
-    
+
+    def set_site_identification(self, site_identification):
+        """
+        Set the site identification number.
+
+        Args:
+            site_identification (str): The new site identification
+        """
+        self.site_identification = site_identification
+
     def get_species(self):
         """
         Get the species name.
-        
+
         Returns:
             str: The species name from the dataset
         """
         return self.species
-    
+
+    def set_species(self, species):
+        """
+        Set the species name.
+
+        Args:
+            species (str): The new species name
+        """
+        self.species = species
+
     def get_total_black_oystercatcher_adults(self):
         """
         Get the adult count of black oystercatchers.
-        
+
         Returns:
-            int: The adult count from the dataset from the dataset
+            int: The adult count from the dataset
         """
         return self.total_black_oystercatcher_adults
-    
-    def display_record(self):
+
+    def set_total_black_oystercatcher_adults(self, total_black_oystercatcher_adults):
         """
-        Show all parsed data in this record
-        
+        Set the adult count of black oystercatchers.
+
+        Args:
+            total_black_oystercatcher_adults (int): The new adult count
         """
-        print(f"Visit Date: {self.visit_date}")
-        print(f"Site Identification: {self.site_identification}")
-        print(f"Species: {self.species}")
-        print(f"Total Black Oystercatcher Adults: {self.total_black_oystercatcher_adults}")
-        print("-" * 50)
+        self.total_black_oystercatcher_adults = total_black_oystercatcher_adults
+
+    def __str__(self):
+        """
+        Return a string representation of this record.
+
+        Returns:
+            str: Formatted string showing all fields of the record
+        """
+        return (f"Visit Date: {self.visit_date}, "
+                f"Site Identification: {self.site_identification}, "
+                f"Species: {self.species}, "
+                f"Total Black Oystercatcher Adults: {self.total_black_oystercatcher_adults}")
