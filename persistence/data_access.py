@@ -66,24 +66,32 @@ def load_records(filename, max_records=100):
         with open(filename, 'r', encoding='latin-1') as csv_file:
             csv_reader = csv.reader(csv_file)
 
-            # Skip the first two rows (English and French headers)
+            """
+            Skip the first two rows (English and French headers)
+            """
             next(csv_reader)
             next(csv_reader)
 
             count = 0
 
-            # Loop through each row in the CSV file
+            """
+            Loop through each row in the CSV file
+            """
             for row in csv_reader:
                 if count >= max_records:
                     break
 
-                # Parse each field from the row
+                """
+                Parse each field from the row
+                """
                 visit_date = row[0]
                 site_identification = row[1]
                 species = row[2]
                 total_black_oystercatcher_adults = int(row[3])
 
-                # Create a new record object and add to list
+                """
+                Create a new record object and add to list
+                """
                 record = OystercatcherRecord(
                     visit_date,
                     site_identification,
@@ -92,6 +100,7 @@ def load_records(filename, max_records=100):
                 )
                 records_list.append(record)
                 count = count + 1
+                
 
     except FileNotFoundError:
         print(f"Error: The file '{filename}' was not found.")
@@ -106,10 +115,7 @@ def load_records(filename, max_records=100):
 
 def save_records(records_list):
     """
-    Save records from memory to a new CSV file using a UUID filename.
-
-    This function generates a unique filename using Python's uuid
-    library and writes all records to the new CSV file.
+    Save records from memory to a new CSV file and generate a UUID filename.
 
     Args:
         records_list (list): The list of OystercatcherRecord objects to save
@@ -120,17 +126,24 @@ def save_records(records_list):
     Raises:
         Exception: If an error occurs while writing the file
     """
-    # Generate a unique filename using UUID
+
+    """
+    Generate a unique filename using UUID
+    """
     unique_filename = str(uuid.uuid4()) + ".csv"
 
     try:
         with open(unique_filename, 'w', newline='', encoding='utf-8') as csv_file:
             csv_writer = csv.writer(csv_file)
 
-            # Write the header row
+            """
+            Write the header row
+            """
             csv_writer.writerow(HEADER_ROW)
 
-            # Write each record as a row
+            """
+            Write each record as a row
+            """
             for record in records_list:
                 csv_writer.writerow([
                     record.get_visit_date(),

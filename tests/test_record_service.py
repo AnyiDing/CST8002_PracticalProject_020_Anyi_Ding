@@ -47,12 +47,16 @@ class TestRecordService(unittest.TestCase):
         This test creates a RecordService, adds a new record,
         and verifies the record count and field values.
 
-        Author: Anyi Ding
         """
-        # Arrange: create a fresh service with no data loaded
+
+        """
+        Arrange: create a fresh service with no data loaded
+        """
         service = RecordService()
 
-        # Act: create a new record
+        """
+        Act: create a new record
+        """
         service.create_record(
             "15/06/2020",
             "99",
@@ -60,10 +64,14 @@ class TestRecordService(unittest.TestCase):
             12
         )
 
-        # Assert: check that the list now has one record
+        """
+        Assert: check that the list now has one record
+        """
         self.assertEqual(service.get_record_count(), 1)
 
-        # Assert: check that the record has the correct values
+        """
+        Assert: check that the record has the correct values
+        """
         record = service.get_record(0)
         self.assertEqual(record.get_visit_date(), "15/06/2020")
         self.assertEqual(record.get_site_identification(), "99")

@@ -8,7 +8,7 @@ Due Date: Feb 22th, 2026
 
 This module contains the Business Layer for the program.
 It manages the in-memory list of records and provides
-CRUD operations (Create, Read, Update, Delete).
+CRUD operations.
 
 References:
 [1] Parks Canada. (Oct 1, 2017). Black Oystercatcher Population – Pacific Rim.
@@ -35,10 +35,10 @@ from persistence.data_access import load_records, save_records
 Constants used in the business layer.
 
 DATA_FILE_NAME:
-    Relative path to the CSV dataset file used by the program.
+    Relative path to the CSV dataset file.
 
 MAX_RECORDS:
-    Maximum number of records to load from the CSV file.
+    Maximum number of records that can be loaded.
 """
 DATA_FILE_NAME = ("data/pacific_rim_npr_coastalmarine_black_oystercatcher"
                   "_population_nesting_counts_2008-2017_data.csv")
@@ -49,7 +49,7 @@ class RecordService:
     """
     This class manages the in-memory list of oystercatcher records.
 
-    It provides methods to reload data, save data, and perform
+    It contains methods to reload data, save data, and perform
     CRUD operations on the records stored in memory.
 
     Attributes:
@@ -78,10 +78,10 @@ class RecordService:
 
     def save_data(self):
         """
-        Save all in-memory records to a new CSV file with a UUID filename.
+        Save records to a new CSV file and generate a UUID filename.
 
         Returns:
-            str: The filename of the newly created CSV file
+            str: The new filename where the records were saved
         """
         return save_records(self.records_list)
 
@@ -102,15 +102,6 @@ class RecordService:
             raise IndexError(f"Index {index} is out of range. "
                              f"Valid range: 0 to {len(self.records_list) - 1}")
         return self.records_list[index]
-
-    def get_all_records(self):
-        """
-        Get all records currently stored in memory.
-
-        Returns:
-            list: The list of all OystercatcherRecord objects
-        """
-        return self.records_list
 
     def get_record_count(self):
         """
@@ -149,18 +140,18 @@ class RecordService:
         """
         Edit an existing record at the given index.
 
-        Only fields that are provided (not None) will be updated.
+        Only fields that are provided will be updated.
         Fields left as None will keep their current values.
 
         Args:
             index (int): The index of the record to edit
-            visit_date (str): The new visit date, or None to keep current
-            site_identification (str): The new site identification, or None to keep current
-            species (str): The new species name, or None to keep current
-            total_black_oystercatcher_adults (int): The new adult count, or None to keep current
+            visit_date (str): The new visit date
+            site_identification (str): The new site identification
+            species (str): The new species name
+            total_black_oystercatcher_adults (int): The new adult count
 
         Returns:
-            OystercatcherRecord: The updated record
+            OystercatcherRecord: Information of the updated record
 
         Raises:
             IndexError: If the index is out of range

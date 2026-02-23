@@ -34,7 +34,7 @@ from business.record_service import RecordService
 Constants used in the presentation layer.
 
 STUDENT_NAME:
-    The student's full name displayed throughout the program.
+    My name "Anyi Ding" displayed throughout the program.
 
 NAME_DISPLAY_INTERVAL:
     How often to display the student's name when showing many records.
@@ -59,6 +59,24 @@ def display_menu():
     print("  7. Exit")
     print("=" * 50)
 
+def handle_reload(service):
+    """
+    Handle the reload data option.
+
+    Reloads all records from the original CSV file,
+    replacing any data currently in memory.
+
+    Args:
+        service (RecordService): The business layer service
+    """
+    try:
+        count = service.reload_data()
+        print(f"\nSuccessfully reloaded {count} records from file.")
+    except FileNotFoundError:
+        print("\nCould not reload: file not found.")
+    except Exception as error:
+        print(f"\nCould not reload data: {error}")
+
 def handle_display(service):
     """
     Handle the display records option.
@@ -82,9 +100,9 @@ def handle_display(service):
                   f"{service.get_record_count()}.")
             return
 
-        records = service.get_all_records()
         for index in range(num):
-            display_single_record(records[index], index)
+            record = service.get_record(index)
+            display_record(record, index)
 
             if (index + 1) % NAME_DISPLAY_INTERVAL == 0:
                 print(f"\n  --- Program by: {STUDENT_NAME} ---")
@@ -115,9 +133,9 @@ def handle_save(service):
     except Exception as error:
         print(f"\nCould not save data: {error}")
 
-def display_single_record(record, index):
+def display_record(record, index):
     """
-    Display a single record with its index number.
+    Display one or multiple records, .
 
     Args:
         record (OystercatcherRecord): The record to display
@@ -188,7 +206,7 @@ def handle_edit(service):
         record = service.get_record(index)
 
         print("\nCurrent record values:")
-        display_single_record(record, index)
+        display_record(record, index)
 
         print("\n(Press Enter to keep current value)")
 
@@ -243,7 +261,7 @@ def handle_delete(service):
         record = service.get_record(index)
 
         print("\nRecord to delete:")
-        display_single_record(record, index)
+        display_record(record, index)
 
         confirm = input("\nAre you sure you want to delete? (y/n): ").strip().lower()
 
@@ -273,14 +291,18 @@ def run():
 
     service = RecordService()
 
-    # Load initial data on startup
+    """
+    Load initial data on startup
+    """
     try:
         count = service.reload_data()
         print(f"\nLoaded {count} records on startup.")
     except Exception:
         print("\nWarning: Could not load initial data.")
 
-    # Main menu loop
+    """
+    Main menu loop
+    """
     while True:
         display_menu()
         choice = input("Enter your choice (1-7): ").strip()
