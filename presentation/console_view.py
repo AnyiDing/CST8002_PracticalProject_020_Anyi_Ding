@@ -278,6 +278,50 @@ def handle_delete(service):
     except IndexError as error:
         print(f"Error: {error}")
 
+def handle_sort(service):
+    """
+    Asks the user which column they want to sort by and the sort order.
+
+    Args:
+        service (RecordService): The business layer service
+    """
+    if service.get_record_count() == 0:
+        print("\nNo records in memory to sort.")
+        return
+
+    print("\n=== Sort Records ===")
+    print("  1. Visit Date")
+    print("  2. Site Identification")
+    print("  3. Species")
+    print("  4. Total Black Oystercatcher Adults")
+
+    choice = input("Choose column (1-4): ").strip()
+
+    if choice == "1":
+        column = "visit_date"
+    elif choice == "2":
+        column = "site_identification"
+    elif choice == "3":
+        column = "species"
+    elif choice == "4":
+        column = "total_black_oystercatcher_adults"
+    else:
+        print("Error: Please enter 1 to 4.")
+        return
+
+    order = input("(a)scending or (d)escending? ").strip().lower()
+    descending = (order == "d")
+
+    count = service.sort_records(column, descending)
+    print(f"\nSorted {count} records by {column}.")
+
+    for index in range(count):
+        record = service.get_record(index)
+        display_record(record, index)
+
+        if (index + 1) % NAME_DISPLAY_INTERVAL == 0:
+            print(f"\n  --- Program by: {STUDENT_NAME} ---")
+
 def run():
     """
     Run the main program loop.
@@ -306,7 +350,7 @@ def run():
     """
     while True:
         display_menu()
-        choice = input("Enter your choice (1-7): ").strip()
+        choice = input("Enter your choice (1-8): ").strip()
 
         if choice == "1":
             handle_reload(service)
@@ -321,8 +365,10 @@ def run():
         elif choice == "6":
             handle_delete(service)
         elif choice == "7":
+            handle_sort(service)
+        elif choice == "8":
             print(f"\nProgram by: {STUDENT_NAME}")
             print("Goodbye!")
             break
         else:
-            print("Invalid choice. Please enter a number from 1 to 7.")
+            print("Invalid choice. Please enter a number from 1 to 8.")
