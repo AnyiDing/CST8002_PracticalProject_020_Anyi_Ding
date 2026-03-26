@@ -172,6 +172,48 @@ class RecordService:
             record.set_total_black_oystercatcher_adults(total_black_oystercatcher_adults)
 
         return record
+    
+    def sort_records(self, column, descending=False):
+        """
+        Sort the records in the list by column name.
+
+        Args:
+            column (str): Which column to sort by
+            descending (bool): True means sort from high to low
+
+        Returns:
+            int: How many records were sorted
+        """
+        from datetime import datetime
+
+        if column == "visit_date":
+            self.records_list = sorted(
+                self.records_list,
+                key=lambda r: datetime.strptime(r.get_visit_date(), "%d/%m/%Y"),
+                reverse=descending
+            )
+        elif column == "site_identification":
+            self.records_list = sorted(
+                self.records_list,
+                key=lambda r: r.get_site_identification(),
+                reverse=descending
+            )
+        elif column == "species":
+            self.records_list = sorted(
+                self.records_list,
+                key=lambda r: r.get_species(),
+                reverse=descending
+            )
+        elif column == "total_black_oystercatcher_adults":
+            self.records_list = sorted(
+                self.records_list,
+                key=lambda r: r.get_total_black_oystercatcher_adults(),
+                reverse=descending
+            )
+        else:
+            raise ValueError(f"Cannot sort by '{column}'.")
+
+        return len(self.records_list)
 
     def delete_record(self, index):
         """
