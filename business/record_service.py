@@ -201,7 +201,7 @@ class RecordService:
         elif column == "site_identification":
             self.records_list = sorted(
                 self.records_list,
-                key=lambda r: r.get_site_identification(),
+                key=lambda r: int(r.get_site_identification()),
                 reverse=descending
             )
         elif column == "species":
