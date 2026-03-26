@@ -321,13 +321,6 @@ def handle_sort(service):
     count = service.sort_records(column, descending)
     print(f"\nSorted {count} records by {column}.")
 
-    for index in range(count):
-        record = service.get_record(index)
-        display_record(record, index)
-
-        if (index + 1) % NAME_DISPLAY_INTERVAL == 0:
-            print(f"\n  --- Program by: {STUDENT_NAME} ---")
-
 def run():
     """
     Run the main program loop.
