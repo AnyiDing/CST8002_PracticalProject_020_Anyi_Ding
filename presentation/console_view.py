@@ -1,10 +1,10 @@
 """
 CST8002 Programming Language Research Project
-Practical Project Part 2
+Practical Project Part 3
 
 Author: Anyi Ding
 Professor: Stanley Pieda
-Due Date: Feb 22th, 2026
+Due Date: March 29th, 2026
 
 This module contains the Presentation Layer for the program.
 It handles all user interactions through a console-based menu,
@@ -25,6 +25,12 @@ References:
 [4]Python Software Foundation. (Feb 22.2026). uuid – UUID objects according to RFC 4122. 
     Python Documentation. [online] Available at https://docs.python.org/3/library/uuid.html 
     [Accessed on Feb 20, 2026]
+[5] Python Software Foundation. (2026, March.12). Sorting Techniques. [online] Available 
+    at: https://docs.python.org/3/howto/sorting.html [Accessed on Mar 12, 2026]
+[6] Python Software Foundation. (2026, March.12). Built-in Functions – sorted(). Python Documentation. 
+    [online] Available at: https://docs.python.org/3/library/functions.html#sorted [Accessed on Mar 6, 2026]
+[7] Geeks For Geeks. (2025, Dec.20). Python List sort() Method. geeksforgeeks.org. [online] 
+    Available at: https://www.geeksforgeeks.org/python/python-list-sort-method/ [Accessed on Mar 12, 2026]
 """
 
 from business.record_service import RecordService
