@@ -63,7 +63,8 @@ def display_menu():
     print("  5. Edit a record")
     print("  6. Delete a record")
     print("  7. Sort records")
-    print("  8. Exit")
+    print("  8. Filter records")
+    print("  9. Exit")
     print("=" * 50)
 
 def handle_reload(service):
