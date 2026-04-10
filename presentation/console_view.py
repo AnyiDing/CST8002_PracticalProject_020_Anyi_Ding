@@ -1,10 +1,10 @@
 """
 CST8002 Programming Language Research Project
-Practical Project Part 3
+Practical Project Part 4
 
 Author: Anyi Ding
 Professor: Stanley Pieda
-Due Date: March 29th, 2026
+Due Date: April 12th, 2026
 
 This module contains the Presentation Layer for the program.
 It handles all user interactions through a console-based menu,
@@ -322,6 +322,74 @@ def handle_sort(service):
     count = service.sort_records(column, descending)
     print(f"\nSorted {count} records by {column}.")
 
+def handle_filter(service):
+    """
+    Handle the filter records option.
+
+    Asks the user to select which columns to filter by
+    and enter a value for each selected column. Then calls
+    the business layer to get matching records and displays them.
+
+    Args:
+        service (RecordService): The business layer service
+    """
+    if service.get_record_count() == 0:
+        print("\nNo records in memory to filter.")
+        return
+
+    print("\n=== Filter Records ===")
+    print(f"  Program by: {STUDENT_NAME}")
+    print("Select columns to filter by (enter y or n for each):")
+
+    filters = {}
+
+    answer = input(" Filter by Visit Date? (y/n): ").strip().lower()
+    if answer == "y":
+        value = input("    Enter visit date keyword: ").strip()
+        if value:
+            filters["visit_date"] = value
+
+    answer = input("  Filter by Site Identification? (y/n): ").strip().lower()
+    if answer == "y":
+        value = input("    Enter site identification keyword: ").strip()
+        if value:
+            filters["site_identification"] = value
+
+    answer = input("  Filter by Species? (y/n): ").strip().lower()
+    if answer == "y":
+        value = input("    Enter species keyword: ").strip()
+        if value:
+            filters["species"] = value
+
+    answer = input("  Filter by Total Adults (minimum)? (y/n): ").strip().lower()
+    if answer == "y":
+        value = input("    Enter minimum number of adults: ").strip()
+        if value:
+            try:
+                int(value)
+                filters["total_black_oystercatcher_adults"] = value
+            except ValueError:
+                print("Error: Minimum adults must be a whole number.")
+                return
+
+    if len(filters) == 0:
+        print("\nNo filter conditions were entered.")
+        return
+
+    results = service.filter_records(filters)
+
+    if len(results) == 0:
+        print("\nNo records matched the filter conditions.")
+    else:
+        print(f"\nFound {len(results)} matching record(s):")
+        for index, record in results:
+            display_record(record, index)
+
+            if (results.index((index, record)) + 1) % NAME_DISPLAY_INTERVAL == 0:
+                print(f"\n  --- Program by: {STUDENT_NAME} ---")
+
+    print(f"\n  --- Program by: {STUDENT_NAME} ---")
+
 def run():
     """
     Run the main program loop.
@@ -350,7 +418,7 @@ def run():
     """
     while True:
         display_menu()
-        choice = input("Enter your choice (1-8): ").strip()
+        choice = input("Enter your choice (1-9): ").strip()
 
         if choice == "1":
             handle_reload(service)
@@ -367,8 +435,10 @@ def run():
         elif choice == "7":
             handle_sort(service)
         elif choice == "8":
+            handle_filter(service)
+        elif choice == "9":
             print(f"\nProgram by: {STUDENT_NAME}")
             print("Goodbye!")
             break
         else:
-            print("Invalid choice. Please enter a number from 1 to 8.")
+            print("Invalid choice. Please enter a number from 1 to 9.")
