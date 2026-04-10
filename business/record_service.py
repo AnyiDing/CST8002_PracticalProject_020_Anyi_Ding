@@ -249,7 +249,7 @@ class RecordService:
                         match = False
                         break
                 elif column == "site_identification":
-                    if value.lower() not in record.get_site_identification().lower():
+                    if record.get_site_identification() != value:
                         match = False
                         break
                 elif column == "species":
