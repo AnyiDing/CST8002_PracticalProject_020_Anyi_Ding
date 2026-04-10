@@ -31,6 +31,12 @@ References:
     [online] Available at: https://docs.python.org/3/library/functions.html#sorted [Accessed on Mar 6, 2026]
 [7] Geeks For Geeks. (2025, Dec.20). Python List sort() Method. geeksforgeeks.org. [online] 
     Available at: https://www.geeksforgeeks.org/python/python-list-sort-method/ [Accessed on Mar 12, 2026]
+[8] Python Software Foundation. (2026, Apri.3). Built-in Functions - filter(). Python Documentation. [online] 
+Available at: https://docs.python.org/3/library/functions.html#filter [Accessed on Apr 3, 2026]
+[9] GeeksforGeeks. (2026, Mar.18). filter() in Python. geeksforgeeks.org. [online] Available 
+at: https://www.geeksforgeeks.org/python/filter-in-python/ [Accessed on Apr 3, 2026]
+[10] GeeksforGeeks. (2025, Jul.23). Filtering Elements in List Comprehension - Python. geeksforgeeks.org. 
+[online] Available at: https://www.geeksforgeeks.org/python/filtering-elements-in-list-comprehension/ [Accessed on Apr 3, 2026]
 """
 
 from model.oystercatcher_record import OystercatcherRecord
