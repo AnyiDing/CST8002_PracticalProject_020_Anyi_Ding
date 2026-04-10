@@ -210,17 +210,56 @@ class RecordService:
                 key=lambda r: r.get_species(),
                 reverse=descending
             )
-        elif column == "total_black_oystercatcher_adults":
-            self.records_list = sorted(
-                self.records_list,
-                key=lambda r: r.get_total_black_oystercatcher_adults(),
-                reverse=descending
-            )
         else:
             raise ValueError(f"Cannot sort by '{column}'.")
 
         return len(self.records_list)
 
+    def filter_records(self, filters):
+        """
+        Filter records based on multiple columns at the same time.
+
+        For species and site_identification, it checks
+        if the value is contained in the field. For visit_date, it checks if the value is contained
+        in the date. For total_black_oystercatcher_adults, it
+        checks if the field is greater than or equal to the value.
+
+        Args:
+            filters (dict): A dictionary where keys are column names
+                and values are the filter values entered by the user
+
+        Returns:
+            list: A list of tuples (index, record) that match filters
+        """
+        results = []
+
+        for index in range(len(self.records_list)):
+            record = self.records_list[index]
+            match = True
+
+            for column, value in filters.items():
+                if column == "visit_date":
+                    if value.lower() not in record.get_visit_date().lower():
+                        match = False
+                        break
+                elif column == "site_identification":
+                    if value.lower() not in record.get_site_identification().lower():
+                        match = False
+                        break
+                elif column == "species":
+                    if value.lower() not in record.get_species().lower():
+                        match = False
+                        break
+                elif column == "total_black_oystercatcher_adults":
+                    if record.get_total_black_oystercatcher_adults() < int(value):
+                        match = False
+                        break
+
+            if match:
+                results.append((index, record))
+
+        return results
+    
     def delete_record(self, index):
         """
         Delete a record at the given index from the in-memory list.
